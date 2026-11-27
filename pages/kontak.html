@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontak | HikeMate</title>
+<meta name="description" content="Hubungi tim lewat WhatsApp atau email.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/3d-scene.css">
+<link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="kontak" data-root="../">
+<a class="rapli_skip" href="#rapli_main">Lewati ke konten</a>
+<div id="rapli_site-header"></div>
+<main id="rapli_main">
+<section class="rapli_page-hero rapli_contour rapli_dark-bg"><div class="rapli_wrap"><h1>Tanya apa saja soal jalur.</h1><p>Tulis pesanmu. Kami siapkan teks WhatsApp supaya tinggal dikirim.</p></div></section>
+<section class="rapli_section"><div class="rapli_wrap"><div class="rapli_grid-2" style="align-items:start">
+ <div><div class="rapli_stage-panel" style="grid-template-columns:1fr;padding:10px"><div class="rapli_char-host" id="rapli_ct-char"></div></div>
+ <div class="rapli_panel"><h3>Kanal kontak</h3><dl class="rapli_side-info"><dt>WhatsApp</dt><dd><button class="rapli_link-btn" type="button" id="rapli_ct-wa">Buka percakapan WhatsApp</button></dd><dt>Email</dt><dd><a id="rapli_ct-mail" href="#"></a></dd><dt>Instagram</dt><dd><a id="rapli_ct-ig" href="#" target="_blank" rel="noopener">Kunjungi Instagram</a></dd><dt>Alamat</dt><dd id="rapli_ct-addr"></dd></dl></div></div>
+ <div><form class="rapli_panel" id="rapli_ct-form" novalidate><h2 style="font-size:1.6rem">Kirim pesan</h2>
+ <div class="rapli_field"><label for="rapli_ct-topic">Topik</label><select id="rapli_ct-topic"><option>Open Trip</option><option>Private Trip</option><option>Tour guide</option><option>Kerja sama penyelenggara</option><option>Lainnya</option></select></div>
+ <div class="rapli_field" style="margin-top:12px"><label for="rapli_ct-name">Nama</label><input type="text" id="rapli_ct-name" autocomplete="name"></div>
+ <div class="rapli_field" style="margin-top:12px"><label for="rapli_ct-msg">Pesan</label><textarea id="rapli_ct-msg" rows="5"></textarea></div><p class="rapli_err" id="rapli_ct-err" hidden></p>
+ <div class="rapli_row"><button class="rapli_btn" type="submit">Kirim via WhatsApp</button></div></form>
+ <h3 style="margin-top:30px">Pertanyaan umum</h3>
+ <details><summary>Apakah bayar lewat website ini?</summary><p>Tidak. Website hanya menyiapkan pesan WhatsApp. Pembayaran diatur langsung dengan penyelenggara.</p></details>
+ <details><summary>Apakah data harga dan jadwal sudah final?</summary><p>Belum. Data trip pada versi ini adalah contoh dan harus diganti dengan data asli.</p></details>
+ <details><summary>Bagaimana jika saya pemula?</summary><p>Pilih gunung level Mudah seperti Papandayan, dan tulis di catatan bahwa kamu butuh pendampingan ekstra.</p></details></div>
+</div></div></section>
+</main>
+<div id="rapli_site-footer"></div>
+<noscript><p style="padding:20px;text-align:center">Website ini memerlukan JavaScript untuk menampilkan data gunung, trip, dan karakter guide.</p></noscript>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/data/mountains-data.js"></script>
+<script src="../js/data/guides-data.js"></script>
+<script src="../js/data/trips-data.js"></script>
+<script src="../js/data/experiences-data.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/character-animation.js"></script>
+<script src="../js/3d-viewer.js"></script>
+<script src="../js/booking.js"></script>
+<script src="../js/guides.js"></script>
+<script src="../js/trips.js"></script>
+<script src="../js/mountains.js"></script>
+<script src="../js/experiences.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

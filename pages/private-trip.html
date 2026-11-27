@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Trip | HikeMate</title>
+<meta name="description" content="Susun perjalanan pribadi dan kirim permintaan ke penyelenggara.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/3d-scene.css">
+<link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="private-trip" data-root="../">
+<a class="rapli_skip" href="#rapli_main">Lewati ke konten</a>
+<div id="rapli_site-header"></div>
+<main id="rapli_main">
+<section class="rapli_page-hero rapli_contour rapli_dark-bg"><div class="rapli_wrap"><h1>Rombongan sendiri, tanggal sendiri.</h1><p>Isi kebutuhanmu. Ringkasan permintaan tersusun otomatis dan bisa dikirim lewat WhatsApp.</p></div></section>
+<section class="rapli_section"><div class="rapli_wrap"><div class="rapli_split"><form class="rapli_panel" id="rapli_pt-form" novalidate>
+ <div class="rapli_field"><label for="rapli_pt-name">Nama pemesan</label><input type="text" id="rapli_pt-name" autocomplete="name"></div>
+ <div class="rapli_grid-2" style="margin-top:14px"><div class="rapli_field"><label for="rapli_pt-mountain">Gunung</label><select id="rapli_pt-mountain"></select></div><div class="rapli_field"><label for="rapli_pt-route">Jalur</label><select id="rapli_pt-route" disabled></select></div>
+ <div class="rapli_field"><label for="rapli_pt-date">Tanggal perjalanan</label><input type="date" id="rapli_pt-date"></div>
+ <div class="rapli_field"><span class="rapli_lbl">Jumlah peserta</span><div class="rapli_stepper" id="rapli_pt-stepper"><button type="button" data-minus aria-label="Kurangi">−</button><input type="number" id="rapli_pt-people" value="4" min="1" max="30" aria-label="Jumlah peserta"><button type="button" data-plus aria-label="Tambah">+</button></div></div></div>
+ <h3 style="margin-top:26px">Pilih guide</h3><div id="rapli_pt-guides"></div>
+ <h3 style="margin-top:22px">Kebutuhan perjalanan</h3><div id="rapli_pt-needs"></div>
+ <div class="rapli_field" style="margin-top:10px"><label for="rapli_pt-notes">Catatan tambahan</label><textarea id="rapli_pt-notes" rows="3" placeholder="Misalnya: ada peserta pemula, ingin sunrise, dsb."></textarea></div>
+ <p class="rapli_err" id="rapli_pt-err" hidden></p>
+ <div class="rapli_row"><button class="rapli_btn" type="submit">Kirim permintaan via WhatsApp</button><button class="rapli_btn-ghost" type="button" id="rapli_pt-contact">Hubungi penyelenggara</button></div>
+ <p class="rapli_small" style="margin-top:12px">Permintaan ini belum berupa reservasi atau pembayaran. Penyelenggara akan membalas lewat WhatsApp.</p></form>
+ <aside class="rapli_sticky"><div class="rapli_panel"><div class="rapli_char-host" id="rapli_pt-char"></div><h3>Ringkasan permintaan</h3><dl id="rapli_pt-summary"></dl></div></aside></div></div></section>
+</main>
+<div id="rapli_site-footer"></div>
+<noscript><p style="padding:20px;text-align:center">Website ini memerlukan JavaScript untuk menampilkan data gunung, trip, dan karakter guide.</p></noscript>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/data/mountains-data.js"></script>
+<script src="../js/data/guides-data.js"></script>
+<script src="../js/data/trips-data.js"></script>
+<script src="../js/data/experiences-data.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/character-animation.js"></script>
+<script src="../js/3d-viewer.js"></script>
+<script src="../js/booking.js"></script>
+<script src="../js/guides.js"></script>
+<script src="../js/trips.js"></script>
+<script src="../js/mountains.js"></script>
+<script src="../js/experiences.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

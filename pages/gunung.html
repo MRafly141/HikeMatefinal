@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog gunung | HikeMate</title>
+<meta name="description" content="Jelajahi gunung, bandingkan level, lalu tanya guide rekomendasi.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/3d-scene.css">
+<link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="gunung" data-root="../">
+<a class="rapli_skip" href="#rapli_main">Lewati ke konten</a>
+<div id="rapli_site-header"></div>
+<main id="rapli_main">
+<section class="rapli_page-hero rapli_contour rapli_dark-bg"><div class="rapli_wrap"><h1>Jelajahi gunungnya dulu.</h1><p>Cari berdasarkan nama, provinsi, atau level. Tekan “Tanya guide” untuk melihat guide yang cocok.</p></div></section>
+<section class="rapli_section"><div class="rapli_wrap">
+ <div class="rapli_stage-panel" id="rapli_stage"><div class="rapli_char-host" id="rapli_stage-char"></div><div id="rapli_stage-info"></div></div>
+ <div class="rapli_filters"><div class="rapli_field"><label for="rapli_m-search">Cari gunung</label><input type="text" id="rapli_m-search" placeholder="Nama gunung atau lokasi"></div>
+ <div class="rapli_field"><label for="rapli_m-prov">Provinsi</label><select id="rapli_m-prov"></select></div>
+ <div class="rapli_field"><label for="rapli_m-level">Level</label><select id="rapli_m-level"><option value="">Semua level</option><option>Mudah</option><option>Menengah</option><option>Sulit</option></select></div><span></span>
+ <button class="rapli_btn-ghost" type="button" id="rapli_m-reset">Reset</button></div>
+ <p class="rapli_small" id="rapli_m-count" role="status"></p><div class="rapli_grid-3" id="rapli_m-list"></div>
+ <p class="rapli_empty-msg" id="rapli_m-empty" hidden>Tidak ada gunung yang cocok. Coba hapus salah satu filter.</p></div></section>
+</main>
+<div id="rapli_site-footer"></div>
+<noscript><p style="padding:20px;text-align:center">Website ini memerlukan JavaScript untuk menampilkan data gunung, trip, dan karakter guide.</p></noscript>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/data/mountains-data.js"></script>
+<script src="../js/data/guides-data.js"></script>
+<script src="../js/data/trips-data.js"></script>
+<script src="../js/data/experiences-data.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/character-animation.js"></script>
+<script src="../js/3d-viewer.js"></script>
+<script src="../js/booking.js"></script>
+<script src="../js/guides.js"></script>
+<script src="../js/trips.js"></script>
+<script src="../js/mountains.js"></script>
+<script src="../js/experiences.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

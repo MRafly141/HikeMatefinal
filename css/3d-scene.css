@@ -1,0 +1,119 @@
+/* Karakter guide CSS 3D + viewer gunung. Ukuran dasar karakter 420x330; skala lewat --cs. */
+.rapli_ot-char{--cs:1;--shirt2:color-mix(in srgb,var(--shirt) 80%,#000);--pants2:color-mix(in srgb,var(--pants) 82%,#000);position:relative;display:block;width:calc(420px*var(--cs));height:calc(310px*var(--cs));flex:none;user-select:none;-webkit-tap-highlight-color:transparent;
+--ua-l:5deg;--fa-l:-8deg;--ua-r:-5deg;--fa-r:8deg;--th-l:0deg;--th-r:0deg;--sh-l:0deg;--sh-r:0deg;--tx:0deg;--sx:0deg;--hd:0deg;--by:0px;--bl:0deg;--ry0:-14deg}
+.rapli_ot-char.rapli_clickable{cursor:pointer}
+.rapli_ot-char:focus-visible{outline:3px solid var(--gold);border-radius:20px}
+.rapli_char-stage{position:absolute;left:0;top:0;width:420px;height:310px;transform:scale(var(--cs));transform-origin:0 0;perspective:900px}
+.rapli_char-rig{position:absolute;left:110px;top:0;width:200px;height:300px;transform-style:preserve-3d;transform:rotateX(var(--px,0deg)) rotateY(calc(var(--ry0) + var(--py,0deg)));transition:transform .5s ease}
+.rapli_char-rig *{position:absolute;display:block}
+.rapli_char-body{inset:0;transform-style:preserve-3d;transform:translateY(var(--by)) rotate(var(--bl));animation:bob 3.4s ease-in-out infinite}
+.rapli_ot-char.rapli_jump .rapli_char-body{animation:bob 3.4s ease-in-out infinite,hop .5s ease-out 1}
+@keyframes bob{0%,100%{transform:translateY(var(--by)) rotate(var(--bl))}50%{transform:translateY(calc(var(--by) - 4px)) rotate(var(--bl))}}
+@keyframes hop{35%{translate:0 -18px}}
+.rapli_char-shadow{left:34px;top:250px;width:132px;height:20px;border-radius:50%;background:rgba(0,0,0,.25);filter:blur(3px)}
+.rapli_char-ground{display:none;left:-30px;top:268px;width:260px;height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,transparent 18px 40px);opacity:.7;animation:ground .8s linear infinite}
+@keyframes ground{to{background-position:-40px 0}}
+.rapli_ot-char[data-pose=walk] .rapli_char-ground{display:block}
+/* bagian tubuh + lapisan ketebalan */
+.rapli_c-torso,.rapli_c-head,.rapli_c-arm,.rapli_c-fore,.rapli_c-leg,.rapli_c-shin,.rapli_c-pack{transform-style:preserve-3d}
+.rapli_c-torso::before,.rapli_c-head::before,.rapli_c-arm::before,.rapli_c-leg::before,.rapli_c-pack::before,.rapli_c-torso::after,.rapli_c-head::after{content:"";position:absolute;inset:0;border-radius:inherit;background:inherit;filter:brightness(.62);transform:translateZ(-9px)}
+.rapli_c-torso::after,.rapli_c-head::after{filter:brightness(.8);transform:translateZ(-4px)}
+.rapli_c-pack{left:56px;top:68px;width:88px;height:104px;border-radius:26px 26px 18px 18px;background:var(--pack);transform:translateZ(-24px)}
+.rapli_c-pack .rapli_roll{left:6px;top:-18px;width:76px;height:26px;border-radius:14px;background:#d8d2bd;transform:translateZ(-3px)}
+.rapli_c-pack .rapli_pocket{left:-12px;top:50px;width:24px;height:44px;border-radius:12px;background:var(--pack);filter:brightness(.85)}
+.rapli_c-pack .rapli_bottle{right:-10px;top:38px;width:15px;height:46px;border-radius:7px;background:#4aa3a3}
+.rapli_c-torso{left:69px;top:76px;width:62px;height:90px;border-radius:26px 26px 14px 14px;background:var(--shirt);transform:translateZ(4px)}
+.rapli_c-torso .rapli_strap{top:0;bottom:12px;width:9px;background:var(--pack);filter:brightness(.82);transform:translateZ(1px)}
+.rapli_c-torso .rapli_s1{left:11px}.rapli_c-torso .rapli_s2{right:11px}
+.rapli_c-torso .rapli_chest{left:11px;right:11px;top:34px;height:4px;background:var(--pack);filter:brightness(.82);transform:translateZ(1px)}
+.rapli_c-torso .rapli_belt{left:0;right:0;bottom:0;height:12px;background:#3a2d22;border-radius:0 0 14px 14px;transform:translateZ(1px)}
+.rapli_c-head{left:72px;top:14px;width:56px;height:60px;border-radius:50% 50% 48% 48%/52% 52% 48% 48%;background:var(--skin);transform:translateZ(10px) rotate(var(--hd));transform-origin:50% 92%;transition:transform .6s}
+.rapli_c-hair{left:-3px;top:-4px;width:62px;height:60px;border-radius:50%;background:var(--hair);transform:translateZ(-3px)}
+.rapli_c-face{inset:0;transform:translateZ(2px)}
+.rapli_eye{top:27px;width:6px;height:7px;border-radius:50%;background:#1d1510;animation:blink 5s infinite}
+.rapli_eye.rapli_l{left:16px}.rapli_eye.rapli_r{right:16px}
+.rapli_mouth{left:20px;top:41px;width:16px;height:8px;border-bottom:3px solid #5b2c1f;border-radius:0 0 16px 16px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.rapli_c-hat{left:-6px;top:-9px;width:68px;height:27px;border-radius:34px 34px 6px 6px;background:var(--hat);transform:translateZ(5px)}
+.rapli_c-hat::after{content:"";position:absolute;left:-7px;right:-7px;bottom:-6px;height:10px;border-radius:50%;background:inherit;filter:brightness(.82)}
+.rapli_ot-char[data-hat=beanie] .rapli_c-hat{border-radius:32px 32px 10px 10px;height:34px;top:-17px;left:-4px;width:64px}
+.rapli_ot-char[data-hat=beanie] .rapli_c-hat::after{left:0;right:0;bottom:0;height:10px;border-radius:4px;filter:brightness(.78)}
+.rapli_ot-char[data-hat=cap] .rapli_c-hat{border-radius:34px 34px 4px 4px;height:24px}
+.rapli_ot-char[data-hat=cap] .rapli_c-hat::after{left:26px;right:-18px;bottom:-4px;height:8px;border-radius:0 10px 10px 0;filter:brightness(.7)}
+/* sendi: pivot */
+.rapli_c-arm,.rapli_c-leg,.rapli_c-fore,.rapli_c-shin{transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.rapli_c-arm{top:80px;width:20px;height:46px;border-radius:10px 10px 7px 7px;background:var(--shirt);transform-origin:50% 9px;transform:translateZ(14px) rotate(var(--ua))}
+.rapli_c-arm.rapli_l{left:49px;--ua:var(--ua-l);--fa:var(--fa-l)}.rapli_c-arm.rapli_r{left:131px;--ua:var(--ua-r);--fa:var(--fa-r)}
+.rapli_c-fore{left:1px;top:38px;width:18px;height:44px;border-radius:8px 8px 9px 9px;background:var(--shirt2);transform-origin:50% 7px;transform:translateZ(2px) rotate(var(--fa))}
+.rapli_c-hand{left:1px;bottom:-9px;width:16px;height:16px;border-radius:50%;background:var(--skin)}
+.rapli_c-phone,.rapli_c-flask{display:none;transform:translateZ(4px)}
+.rapli_c-phone{left:2px;top:24px;width:15px;height:26px;border-radius:4px;background:#1b1f1d;border:2px solid #333}
+.rapli_c-phone::after{content:"";position:absolute;inset:2px;border-radius:2px;background:#8fe3c0;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+.rapli_c-flask{left:3px;top:26px;width:13px;height:26px;border-radius:5px;background:#4aa3a3}
+.rapli_c-leg{top:156px;width:24px;height:50px;border-radius:11px 11px 8px 8px;background:var(--pants);transform-origin:50% 8px;transform:translateZ(2px) rotate(var(--th)) rotateX(var(--tx))}
+.rapli_c-leg.rapli_l{left:73px;--th:var(--th-l);--sh:var(--sh-l)}.rapli_c-leg.rapli_r{left:103px;--th:var(--th-r);--sh:var(--sh-r)}
+.rapli_c-shin{left:1px;top:42px;width:22px;height:46px;border-radius:9px 9px 8px 8px;background:var(--pants2);transform-origin:50% 7px;transform:rotate(var(--sh)) rotateX(var(--sx))}
+.rapli_c-shoe{left:-5px;bottom:-8px;width:32px;height:15px;border-radius:9px 12px 5px 5px;background:#2b2118;border-bottom:4px solid #ece6d2}
+/* properti */
+.rapli_prop-rock,.rapli_prop-map,.rapli_prop-sign{display:none}
+.rapli_prop-rock{left:26px;top:196px;width:148px;height:68px;border-radius:50% 46% 38% 42%/64% 60% 40% 40%;background:linear-gradient(160deg,#9aa093,#6e7468);transform:translateZ(-8px)}
+.rapli_prop-map{left:238px;top:58px;width:82px;height:68px;background:#efe6cc;border:3px solid #7a5b34;border-radius:6px;transform:translateZ(8px) rotateY(-14deg);overflow:hidden}
+.rapli_prop-map i{left:0;top:0}
+.rapli_prop-map i:nth-child(1){left:8px;top:10px;width:46px;height:36px;border:1.5px solid #8aa88a;border-radius:50%}
+.rapli_prop-map i:nth-child(2){left:18px;top:42px;width:50px;height:0;border-top:2.5px dashed #b8473b;transform:rotate(-28deg);transform-origin:left}
+.rapli_prop-map i:nth-child(3){left:58px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--gold);animation:glow 1.2s infinite}
+.rapli_prop-sign{left:238px;top:66px;width:90px;height:160px;transform:translateZ(6px) rotateY(-12deg)}
+.rapli_prop-sign span{left:0;top:0;width:90px;padding:9px 4px;background:var(--gold);color:var(--dark);font:800 13px/1.15 var(--font-display);text-align:center;border-radius:8px;box-shadow:0 6px 12px -6px rgba(0,0,0,.5)}
+.rapli_prop-sign::after{content:"";position:absolute;left:42px;top:40px;width:6px;height:120px;background:#6b4b2a;z-index:-1}
+.rapli_ot-char[data-sign=private] .rapli_prop-sign span{background:var(--forest);color:var(--cream)}
+.rapli_char-bubble{position:absolute;left:0;top:4px;max-width:180px;padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--white);color:var(--ink);font:600 .8rem/1.4 var(--font-body);box-shadow:0 10px 24px -12px rgba(0,0,0,.5);opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none;z-index:3}
+.rapli_char-bubble.rapli_show{opacity:1;transform:none}
+.rapli_char-fallback{text-align:center}.rapli_char-fallback img{width:140px;border-radius:18px;margin:0 auto 8px}
+/* pose */
+.rapli_ot-char[data-pose=wave]{--ua-r:-152deg;--fa-r:-6deg;--hd:4deg}
+.rapli_ot-char[data-pose=wave] .rapli_c-arm.rapli_r .rapli_c-fore,.rapli_ot-char[data-pose=farewell] .rapli_c-arm.rapli_r .rapli_c-fore{animation:wave 1s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateZ(2px) rotate(calc(var(--fa) - 16deg))}50%{transform:translateZ(2px) rotate(calc(var(--fa) + 22deg))}}
+.rapli_ot-char[data-pose=farewell]{--ua-r:-146deg;--fa-r:-4deg;--ua-l:10deg;--fa-l:-40deg;--bl:3deg;--hd:-5deg;--ry0:-22deg}
+.rapli_ot-char[data-pose=farewell] .rapli_c-arm.rapli_r .rapli_c-fore{animation-duration:1.7s}
+.rapli_ot-char[data-pose=phone]{--ua-r:38deg;--fa-r:140deg;--ua-l:10deg;--fa-l:-30deg;--hd:7deg;--ry0:-10deg}
+.rapli_ot-char[data-pose=phone] .rapli_c-phone{display:block}
+.rapli_ot-char[data-pose=point]{--ua-r:-84deg;--fa-r:-4deg;--ua-l:26deg;--fa-l:-75deg;--hd:-5deg;--ry0:8deg}
+.rapli_ot-char[data-pose=point] .rapli_prop-map{display:block}
+.rapli_ot-char[data-pose=point] .rapli_c-arm.rapli_r .rapli_c-fore{animation:gest 2.4s ease-in-out infinite}
+.rapli_ot-char[data-pose=rest]{--by:34px;--tx:84deg;--sx:-84deg;--ua-l:18deg;--fa-l:-40deg;--ua-r:38deg;--fa-r:138deg;--hd:-5deg;--ry0:-16deg}
+.rapli_ot-char[data-pose=rest] .rapli_prop-rock{display:block}
+.rapli_ot-char[data-pose=rest] .rapli_c-flask{display:block}
+.rapli_ot-char[data-pose=rest] .rapli_char-body{animation-duration:5s}
+.rapli_ot-char[data-pose=openTrip],.rapli_ot-char[data-pose=privateTrip]{--ry0:-4deg}
+.rapli_ot-char[data-pose=openTrip]{--ua-l:42deg;--fa-l:-18deg;--ua-r:-58deg;--fa-r:14deg}
+.rapli_ot-char[data-pose=privateTrip]{--ua-l:24deg;--fa-l:-52deg;--ua-r:-62deg;--fa-r:10deg}
+.rapli_ot-char[data-pose=openTrip] .rapli_prop-sign,.rapli_ot-char[data-pose=privateTrip] .rapli_prop-sign{display:block}
+.rapli_ot-char[data-pose=openTrip] .rapli_c-fore,.rapli_ot-char[data-pose=privateTrip] .rapli_c-arm.rapli_r .rapli_c-fore{animation:gest 2.2s ease-in-out infinite}
+@keyframes gest{0%,100%{transform:translateZ(2px) rotate(calc(var(--fa) - 6deg))}50%{transform:translateZ(2px) rotate(calc(var(--fa) + 10deg))}}
+.rapli_ot-char[data-pose=walk]{--ry0:-40deg}
+.rapli_ot-char[data-pose=walk] .rapli_c-leg.rapli_l{animation:legA .9s ease-in-out infinite}
+.rapli_ot-char[data-pose=walk] .rapli_c-leg.rapli_r{animation:legA .9s ease-in-out infinite -.45s}
+.rapli_ot-char[data-pose=walk] .rapli_c-leg.rapli_l .rapli_c-shin{animation:shin .9s ease-in-out infinite}
+.rapli_ot-char[data-pose=walk] .rapli_c-leg.rapli_r .rapli_c-shin{animation:shin .9s ease-in-out infinite -.45s}
+.rapli_ot-char[data-pose=walk] .rapli_c-arm.rapli_l{animation:armA .9s ease-in-out infinite}
+.rapli_ot-char[data-pose=walk] .rapli_c-arm.rapli_r{animation:armA .9s ease-in-out infinite -.45s}
+.rapli_ot-char[data-pose=walk] .rapli_char-body{animation-duration:.45s}
+.rapli_ot-char[data-pose=walk]:not(.rapli_moving) *{animation-play-state:paused!important}
+@keyframes legA{0%,100%{transform:translateZ(2px) rotate(24deg)}50%{transform:translateZ(2px) rotate(-24deg)}}
+@keyframes shin{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-30deg)}}
+@keyframes armA{0%,100%{transform:translateZ(14px) rotate(-22deg)}50%{transform:translateZ(14px) rotate(22deg)}}
+.rapli_no-3d .rapli_char-rig,.rapli_ot-char.rapli_flat .rapli_char-rig{transform:none}
+
+/* Viewer gunung */
+.rapli_vw-wrap{position:relative;height:340px;perspective:1000px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none}
+.rapli_vw-wrap.rapli_grab{cursor:grabbing}
+.rapli_vw-scene{position:relative;width:300px;height:300px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-25deg)}
+.rapli_vw-scene i{position:absolute;inset:0}
+.rapli_vw-scene::before{content:"";position:absolute;inset:-8%;border-radius:50%;border:1.5px dashed rgba(201,162,74,.6);background:rgba(244,239,226,.07);transform:translateZ(-4px)}
+.rapli_vw-cap{display:flex;flex-direction:column;align-items:center;color:var(--cream);margin-top:4px}.rapli_vw-cap span{font-size:.82rem;color:#b8c7b8}
+.rapli_light .rapli_vw-cap{color:var(--dark)}
+.rapli_vw-ctl{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.rapli_vw-ctl button{border:1px solid rgba(201,162,74,.6);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer;font:600 .8rem var(--font-body)}
+.rapli_vw-ctl button:hover{background:var(--gold);color:var(--dark)}
+.rapli_vw-flat{width:100%;max-width:380px;display:block;margin:0 auto}

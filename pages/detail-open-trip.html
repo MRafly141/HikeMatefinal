@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Open Trip | HikeMate</title>
+<meta name="description" content="Itinerary, fasilitas, dan pemesanan via WhatsApp.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/3d-scene.css">
+<link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="detail-open-trip" data-root="../">
+<a class="rapli_skip" href="#rapli_main">Lewati ke konten</a>
+<div id="rapli_site-header"></div>
+<main id="rapli_main">
+
+<section class="rapli_page-hero rapli_contour rapli_dark-bg"><div class="rapli_wrap"><p class="rapli_crumbs"><a href="open-trip.html">Open Trip</a> / Detail</p><h1 id="rapli_td-title">Open Trip</h1><p id="rapli_td-summary"></p><div class="rapli_meta-row" id="rapli_td-meta"></div></div></section>
+<section class="rapli_section"><div class="rapli_wrap"><div class="rapli_split"><div>
+ <div class="rapli_story-img" id="rapli_td-cover"></div>
+ <h2>Rencana perjalanan</h2><div id="rapli_td-itin"></div>
+ <div class="rapli_grid-2" style="margin-top:28px"><div><h3>Sudah termasuk</h3><ul class="rapli_ticks" id="rapli_td-fac"></ul></div><div><h3>Belum termasuk</h3><ul class="rapli_ticks rapli_x" id="rapli_td-exc"></ul></div></div>
+ <h3>Persyaratan peserta</h3><ul class="rapli_ticks" id="rapli_td-req"></ul>
+ <h3 style="margin-top:28px">Penyelenggara & guide</h3><div class="rapli_panel" id="rapli_td-org"></div>
+</div><aside class="rapli_sticky"><form class="rapli_panel" id="rapli_td-form" novalidate>
+ <p class="rapli_small" style="margin:0">Mulai dari</p><h2 id="rapli_td-price" style="margin-bottom:2px"></h2><p class="rapli_small" id="rapli_td-quota"></p>
+ <div class="rapli_field"><label for="rapli_td-date">Tanggal keberangkatan</label><select id="rapli_td-date"></select></div>
+ <div class="rapli_field" style="margin-top:12px"><span class="rapli_lbl">Jumlah peserta</span><div class="rapli_stepper" id="rapli_td-stepper"><button type="button" data-minus aria-label="Kurangi">−</button><input type="number" id="rapli_td-people" value="1" min="1" aria-label="Jumlah peserta"><button type="button" data-plus aria-label="Tambah">+</button></div></div>
+ <p style="margin:14px 0 4px">Estimasi total: <strong id="rapli_td-total"></strong></p>
+ <div class="rapli_field"><label for="rapli_td-name">Nama pemesan</label><input type="text" id="rapli_td-name" autocomplete="name"></div>
+ <div class="rapli_field" style="margin-top:12px"><label for="rapli_td-notes">Catatan (opsional)</label><textarea id="rapli_td-notes" rows="2"></textarea></div>
+ <p class="rapli_err" id="rapli_td-err" hidden></p>
+ <div class="rapli_row"><button class="rapli_btn" id="rapli_td-send" type="submit">Pesan via WhatsApp</button><button class="rapli_btn-ghost" id="rapli_td-save" type="button">♡ Simpan trip</button></div>
+ <p class="rapli_small" style="margin-top:12px">Tombol ini menyiapkan pesan WhatsApp. Kursi baru terjamin setelah penyelenggara mengonfirmasi.</p><p class="rapli_small" id="rapli_td-notice"></p>
+ </form><div class="rapli_char-host" id="rapli_td-char" style="margin-top:12px"></div></aside></div>
+ <div class="rapli_sec-head" style="margin-top:60px"><div><h2>Trip lain yang mungkin cocok</h2></div></div><div class="rapli_grid-3" id="rapli_td-related"></div></div></section>
+</main>
+<div id="rapli_site-footer"></div>
+<noscript><p style="padding:20px;text-align:center">Website ini memerlukan JavaScript untuk menampilkan data gunung, trip, dan karakter guide.</p></noscript>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/data/mountains-data.js"></script>
+<script src="../js/data/guides-data.js"></script>
+<script src="../js/data/trips-data.js"></script>
+<script src="../js/data/experiences-data.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/character-animation.js"></script>
+<script src="../js/3d-viewer.js"></script>
+<script src="../js/booking.js"></script>
+<script src="../js/guides.js"></script>
+<script src="../js/trips.js"></script>
+<script src="../js/mountains.js"></script>
+<script src="../js/experiences.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
